@@ -18,3 +18,8 @@ const TYPE_COLORS = {
             steel: 'bg-slate-500',
             fairy: 'bg-rose-400 text-neutral-950',
         };
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+})
+
