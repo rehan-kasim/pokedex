@@ -70,3 +70,5 @@ async function loadPokemons() {
     alert('Website got an error, please refresh');
   }
 }
+
+loadPokemons();
