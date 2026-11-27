@@ -18,6 +18,7 @@ This website shows every Pokemon with its number, sprite and types. It pulls dat
 * Download the file and double click index.html to open in browser
 * Or launch a python Local Server
 * Or Use live Server Extension In VS Code
+* Or Just open `https://pokedex-rehan.vercel.app/` It will take sometime to load the pokemon.
 ### Rebuild Tailwind
 * Do ```npm install tailwindcss @tailwindcss/cli```
 * Then ```npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css```
