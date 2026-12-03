@@ -49,25 +49,23 @@ function makeCard(pokemon) {
     </article>`;
 }
 
+async function fetchPokemon(id) {
+  const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+  if (!response.ok) throw new Error(`Pokemon ${id} failed: ${response.status}`);
+  return response.json();
+}
+
 async function loadPokemons() {
+  grid.innerHTML = '<p class="col-span-full text-center">Loading Pokemon...</p>';
+
   try {
-    const allPokemons = [];
+    const requests = Array.from({ length: 151 }, (_, i) => fetchPokemon(i + 1));
+    const allPokemons = await Promise.all(requests); // keeps Pokedex order
 
-    for (let id = 1; id <= 151; id++) {
-      const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
-      const data = await response.json();
-      allPokemons.push(data);
-    }
-
-    let html = '';
-    for (const pokemon of allPokemons) {
-      html += makeCard(pokemon);
-    }
-    grid.innerHTML = html;
-
+    grid.innerHTML = allPokemons.map(makeCard).join('');
   } catch (error) {
     console.error(error);
-    alert('Website got an error, please refresh');
+    grid.innerHTML = '<p class="col-span-full text-center">Something went wrong, please refresh.</p>';
   }
 }
 
